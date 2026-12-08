@@ -1,0 +1,38 @@
+#include <algorithm>
+using namespace std;
+
+struct TreeNode {
+    int val;
+    TreeNode* left;
+    TreeNode* right;
+    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
+};
+
+class Solution {
+public:
+int height(TreeNode*root)
+{
+    if(root==nullptr)
+    {
+        return 0;
+    }
+
+    int leftht=height(root->left);
+    int rightht=height(root->right);
+
+    return max(leftht,rightht)+1; 
+}
+    int diameterOfBinaryTree(TreeNode* root) {
+        if(root==NULL)
+        {
+            return 0;
+        }
+
+        int leftDiam=diameterOfBinaryTree(root->left);
+        int rightDiam=diameterOfBinaryTree(root->right);
+        int currDiam=height(root->left)+height(root->right);
+
+        return max(currDiam,max(leftDiam,rightDiam));
+    }
+};
+

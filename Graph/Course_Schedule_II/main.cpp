@@ -1,0 +1,76 @@
+#include<iostream>
+#include<vector>
+#include<stack>
+using namespace std;
+
+class Solution {
+public:
+bool isCycleDFS(int src,vector<bool>&vis,vector<bool>&recPath,vector<vector<int>>&edges){
+    vis[src]=true;
+    recPath[src]=true;
+
+// For Direction
+    for(int i=0;i<edges.size();i++){
+        int v=edges[i][0];
+        int u=edges[i][1];
+// DFS logic if cycle exists in dirrected graph
+    if(u == src){
+        if(!vis[v]){
+            if(isCycleDFS(v,vis,recPath,edges)){
+                return true;
+            }
+        }
+        else if(recPath[v]){
+            return true;
+        }
+    }
+   }
+   recPath[src] = false;
+   return false;
+}
+void topoOrder(int src,vector<bool>&vis,stack<int>&s,vector<vector<int>>&edges){
+    vis[src]=true;
+
+// For Direction
+    for(int i=0;i<edges.size();i++){
+        int v=edges[i][0];
+        int u=edges[i][1];
+// DFS logic if cycle exists in dirrected graph
+    if(u == src){
+        if(!vis[v]){
+            topoOrder(v,vis,s,edges);
+        }
+    }
+   }
+   s.push(src);
+}
+
+vector<int>findOrder(int n, vector<vector<int>> &edges) {
+        vector<bool>vis(n,false);
+        vector<bool>recPath(n,false);
+        vector<int>ans;
+
+        for(int i=0;i<n;i++){
+            if(!vis[i]){
+                if(isCycleDFS(i,vis,recPath,edges)){
+                    return ans; // empty
+                }
+            }
+        }
+    // Topological Sort
+    stack<int>s;
+    // Reassigning the visited array to false for topological sort
+    vis.assign(n,false);
+            for(int i=0;i<n;i++){
+            if(!vis[i]){
+                topoOrder(i,vis,s,edges);
+            }
+        }
+
+        while(s.size() > 0){
+            ans.push_back(s.top());
+            s.pop();
+        }
+        return ans;
+}
+};
